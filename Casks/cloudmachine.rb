@@ -3,8 +3,8 @@
 # Casks/cloudmachine.rb. Edit THIS file - the next release overwrites the copy
 # in the tap.
 cask "cloudmachine" do
-  version "1.3.47"
-  sha256 "7e5728f1045924735825cd5ded6d9179048adc1206f3523404a351c8fe623321"
+  version "1.3.48"
+  sha256 "2e65465d2fd7dc101cfd1f6c34c9fa427bccccb58e371b76d29b0c62561e6c9a"
 
   url "https://github.com/RenaCode/CloudMachine/releases/download/v#{version}/CloudMachine-#{version}.dmg"
   name "CloudMachine"
