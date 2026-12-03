@@ -3,8 +3,8 @@
 # Casks/cloudmachine.rb. Edit THIS file - the next release overwrites the copy
 # in the tap.
 cask "cloudmachine" do
-  version "1.3.59"
-  sha256 "faa423a9cde775b09990817bd434538c102df952b93615a6f1fe471d917931d8"
+  version "1.3.60"
+  sha256 "75cce210b2b7fbb8fd9d1b9ec2eb2641df40523b8d739bdf1665361bbc6ebcf4"
 
   # The source repository is private; the signed and notarized .dmg is
   # published to the public RenaCode/cloudmachine-releases by release.yml.
@@ -32,9 +32,22 @@ cask "cloudmachine" do
   # quits it for the upgrade and reopens it, and on launch it reloads the
   # agents (`AgentRepair`). The backup watchdog repairs them too, every 30 min.
 
+  # Starts the NEW version after an install or upgrade. `-n` is needed: an old instance that
+  # went to the background (a Quit with bands waiting for upload) is still running under the
+  # same bundle id, and a plain open would only wake that old copy. The new instance asks the
+  # old one to hand over; the old one leaves WITHOUT stopping the machine and the new one
+  # adopts it. With no old instance running it simply starts. Best effort: if the step
+  # cannot open the app, Homebrew's own reopen after `quit:` or the next login starts it.
+  postflight_steps do
+    run "/usr/bin/open", args: ["-n", "-b", "com.renacode.cloudmachine"], must_succeed: false
+  end
+
   # Deliberately WITHOUT `uninstall launchctl:` - Homebrew runs `uninstall`
-  # directives on `brew upgrade` too, and the agents keep the machine and its
-  # guard going across an upgrade. The agents are removed manually (caveats).
+  # directives on `brew upgrade` too. The one agent starts the app at login;
+  # `quit:` below closes the app, which stops the machine cleanly (and asks
+  # first when a backup runs); with bands waiting for upload the app quits and
+  # the machine keeps running; the new version adopts it. The agent is removed
+  # manually (caveats).
   uninstall quit: "com.renacode.cloudmachine"
 
   # Deliberately without ~/.cloudmachine and ~/.lima: the machine and its
@@ -50,12 +63,15 @@ cask "cloudmachine" do
 
     The backup runs in a Lima machine: `brew install lima` first.
 
-    `brew upgrade --cask renacode/tap/cloudmachine` keeps the machine
-    running; the app reloads the background agents when it reopens.
+    `brew upgrade --cask renacode/tap/cloudmachine` quits the app, which
+    stops the machine cleanly (it asks first while a backup runs; with bands
+    waiting for upload the app goes to the background, the machine keeps
+    running), and starts the new version, which starts or adopts the machine;
+    the old copy in the background leaves without stopping it.
     `cloudmachine-agent vm-status` shows "Agents: OK" once they run the
     new version.
 
-    Uninstalling does NOT stop the launchd agents or delete the machine
+    Uninstalling does NOT stop the launchd agent or delete the machine
     (its buffer may hold backups not yet sent to Google Drive).
     Before `brew uninstall`, run:
       cloudmachine-agent prepare-shutdown
