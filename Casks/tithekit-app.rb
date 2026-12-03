@@ -2,8 +2,8 @@
 # scripts/render-tap.sh (version and sha256 from TitheKit-<version>.zip.sha256) and pushes the result to
 # RenaCode/homebrew-tap as Casks/tithekit-app.rb. Edit THIS file: the next release overwrites the copy in the tap.
 cask "tithekit-app" do
-  version "0.4.0"
-  sha256 "0a2be8374601aec3d731c3aff7f4ba9bc2637892b060f1755040d0de29a85f11"
+  version "0.4.1"
+  sha256 "a0a43c20fc32d89319e39b9d3c62fe36ad338163dba2a877342081ae70cb58ab"
 
   url "https://github.com/RenaCode/tithekit-releases/releases/download/v#{version}/TitheKit-#{version}.zip"
   name "TitheKit"
@@ -24,9 +24,10 @@ cask "tithekit-app" do
 
   # Homebrew quits the app for an upgrade; the formula's daemon and the runner are not touched. Nothing keeps the app
   # alive (no LaunchAgent), so start it again after an install or upgrade.
-  postflight do
-    system_command "/usr/bin/open", args: ["-g", "-a", "#{appdir}/TitheKit.app"],
-                   must_succeed: false, print_stderr: false
+  # (The older block form of this stanza is deprecated in Homebrew: "Use postflight_steps instead".)
+  postflight_steps do
+    run "/usr/bin/open", args: ["-g", "-a", "{{appdir}}/TitheKit.app"],
+                         must_succeed: false, print_stderr: false
   end
 
   uninstall quit: "com.renacode.tithekit"
@@ -36,6 +37,6 @@ cask "tithekit-app" do
   caveats <<~EOS
     To start TitheKit at login, switch on "Open at login" in its menu bar menu. It is off until you do. (This uses the
     system's own login item; no LaunchAgent is needed. Keep the app in /Applications, where the cask puts it.)
-    The CLI and the daemon come from the formula: `brew install tithekit`.
+    The CLI and the daemon come from the formula: `brew install renacode/tap/tithekit`.
   EOS
 end
