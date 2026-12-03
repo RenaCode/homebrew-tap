@@ -9,8 +9,8 @@
 class Tithekit < Formula
   desc "Resource budget and priority queue for CI, builds and agents on a Mac"
   homepage "https://tithekit.com"
-  url "https://github.com/RenaCode/tithekit-releases/releases/download/v0.3.2/tithekit-0.3.2-arm64.tar.gz"
-  sha256 "8a68832b8eee62dcd9e8a211b9b565ce9b293e97482cb410e8777c25abdaa616"
+  url "https://github.com/RenaCode/tithekit-releases/releases/download/v0.4.0/tithekit-0.4.0-arm64.tar.gz"
+  sha256 "7b1ddde43fbaa6722dad2d347b5a41f3509d5f5ac5466d490282b3d75197703a"
   license :cannot_represent # proprietary binary license: LICENSE-BINARY.md in the archive
 
   depends_on arch: :arm64
@@ -58,7 +58,7 @@ class Tithekit < Formula
 
       Menu bar app (optional):
         brew install --cask tithekit-app
-      then add it to System Settings > General > Login Items.
+      then switch on "Open at login" in its menu bar menu.
 
       Uninstall: `brew uninstall` does not stop what you started yourself. Before it, stop the runner and the daemon
       (`launchctl bootout gui/$(id -u)/com.renacode.tithekit-runner`, `brew services stop tithekit`), delete the runner's
