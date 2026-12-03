@@ -3,13 +3,15 @@
 # Casks/cloudmachine.rb. Edit THIS file - the next release overwrites the copy
 # in the tap.
 cask "cloudmachine" do
-  version "1.3.54"
-  sha256 "7dbcb7121a9c41a8f81a3ac4b8cac9ec32930ef8cc5454f9d58d249867cb8b11"
+  version "1.3.55"
+  sha256 "b467009522dce6ea690314a0c74c79ff72e7e29f9aedabcbec6ae9eba9fa8537"
 
-  url "https://github.com/RenaCode/CloudMachine/releases/download/v#{version}/CloudMachine-#{version}.dmg"
+  # The source repository is private; the signed and notarized .dmg is
+  # published to the public RenaCode/cloudmachine-releases by release.yml.
+  url "https://github.com/RenaCode/cloudmachine-releases/releases/download/v#{version}/CloudMachine-#{version}.dmg"
   name "CloudMachine"
   desc "Time Machine backups to Google Drive"
-  homepage "https://github.com/RenaCode/CloudMachine"
+  homepage "https://github.com/RenaCode/cloudmachine-releases"
 
   livecheck do
     url :url
@@ -20,9 +22,8 @@ cask "cloudmachine" do
 
   app "CloudMachine.app"
 
-  # The release is not notarized (no Apple Developer account), so Gatekeeper
-  # would block the downloaded copy. The cask comes from the author's tap, and
-  # the file matches the sha256 above.
+  # The app is signed with a Developer ID and notarized, so Gatekeeper accepts
+  # the downloaded copy as it is: no quarantine handling here.
   #
   # The agents DO need a reload after an upgrade: launchd refuses to start
   # them from the replaced bundle (spawn failed, OS_REASON_CODESIGNING) - seen
@@ -30,9 +31,6 @@ cask "cloudmachine" do
   # Homebrew sandbox, without ~/Library/LaunchAgents), so the app does: Homebrew
   # quits it for the upgrade and reopens it, and on launch it reloads the
   # agents (`AgentRepair`). The backup watchdog repairs them too, every 30 min.
-  postflight_steps do
-    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/CloudMachine.app"]
-  end
 
   # Deliberately WITHOUT `uninstall launchctl:` - Homebrew runs `uninstall`
   # directives on `brew upgrade` too, and the agents keep the machine and its
@@ -49,7 +47,6 @@ cask "cloudmachine" do
   caveats <<~EOS
     Open CloudMachine (`open -a CloudMachine`): its window lists the
     remaining setup steps for this Mac, with a button for each.
-    See https://github.com/RenaCode/CloudMachine#getting-started
 
     The backup runs in a Lima machine: `brew install lima` first.
 
@@ -65,7 +62,8 @@ cask "cloudmachine" do
     then `limactl delete cmsmb` and remove
     ~/Library/LaunchAgents/com.renacode.cloudmachine.*.plist.
 
-    Full Disk Access is tied to the release signing certificate: grant it once
-    and it survives upgrades. Moving from a locally built copy needs one re-grant.
+    Full Disk Access is tied to the signing identity (Developer ID): grant it
+    once and it survives upgrades. Moving from a locally built copy, or from a
+    release signed before 1.3.55 (self-signed certificate), needs one re-grant.
   EOS
 end
