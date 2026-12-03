@@ -9,8 +9,8 @@
 class Tithekit < Formula
   desc "Resource budget and priority queue for CI, builds and agents on a Mac"
   homepage "https://tithekit.com"
-  url "https://github.com/RenaCode/tithekit-releases/releases/download/v0.3.0/tithekit-0.3.0-arm64.tar.gz"
-  sha256 "031a38781327f593c097d36839cf4c4be784d4baf2b5d3f93428706712ea1f5f"
+  url "https://github.com/RenaCode/tithekit-releases/releases/download/v0.3.1/tithekit-0.3.1-arm64.tar.gz"
+  sha256 "ab19e8e456f99a8fd09fb33fa2daa69b3128bf195f49e9be2aa7950f8c8e2184"
   license :cannot_represent # proprietary binary license: LICENSE-BINARY.md in the archive
 
   depends_on arch: :arm64

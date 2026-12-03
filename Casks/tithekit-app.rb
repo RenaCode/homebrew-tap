@@ -2,8 +2,8 @@
 # scripts/render-tap.sh (version and sha256 from TitheKit-<version>.zip.sha256) and pushes the result to
 # RenaCode/homebrew-tap as Casks/tithekit-app.rb. Edit THIS file: the next release overwrites the copy in the tap.
 cask "tithekit-app" do
-  version "0.3.0"
-  sha256 "8b8aa80e3f4b15881c58763fd6a1d80e572a5434e686b488ed34ca3664e5c9a0"
+  version "0.3.1"
+  sha256 "a013516da1db4074d5bccf8cc0447a5107c8c406b11af1f406e1095b77a80bcf"
 
   url "https://github.com/RenaCode/tithekit-releases/releases/download/v#{version}/TitheKit-#{version}.zip"
   name "TitheKit"
