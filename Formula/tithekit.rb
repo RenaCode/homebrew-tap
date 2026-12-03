@@ -1,20 +1,16 @@
 # frozen_string_literal: true
 
-# TitheKit formula. This PR stays a draft until the first release exists.
-#
-# The sha256 is set BY HAND after each tag, from the `.sha256` file of the release
-# (`tithekit-<version>-arm64.tar.gz.sha256` in RenaCode/tithekit-releases); the release does not change this file.
-# Order after the tag: put the sum here, `brew audit --strict --new renacode/tap/tithekit`, `brew install` from the real
-# URL, `brew test`, then take the PR out of draft. Use final tags only (v0.1.0), never a -rc.N prerelease.
+# TitheKit formula template. The `tap` job of .github/workflows/release.yml renders it with scripts/render-tap.sh
+# (version, url and sha256 from the release's `.sha256` file) and pushes the result to RenaCode/homebrew-tap as
+# Formula/tithekit.rb after a signed final release. Edit THIS file: the next release overwrites the copy in the tap.
 #
 # The archives are published by the `release` job of RenaCode/tithekit to the public repository
-# RenaCode/tithekit-releases, which holds only the binary archives.
+# RenaCode/tithekit-releases, which holds only the binary archives. Final tags only, never a -rc.N prerelease.
 class Tithekit < Formula
   desc "Resource budget and priority queue for CI, builds and agents on a Mac"
   homepage "https://tithekit.com"
-  url "https://github.com/RenaCode/tithekit-releases/releases/download/v0.2.0/tithekit-0.2.0-arm64.tar.gz"
-  version "0.2.0"
-  sha256 "b74b70f9219b682ecb9a27b73ddcdc05594d00e1ffd43c8f2a967aea1c5f9c1b"
+  url "https://github.com/RenaCode/tithekit-releases/releases/download/v0.3.0/tithekit-0.3.0-arm64.tar.gz"
+  sha256 "031a38781327f593c097d36839cf4c4be784d4baf2b5d3f93428706712ea1f5f"
   license :cannot_represent # proprietary binary license: LICENSE-BINARY.md in the archive
 
   depends_on arch: :arm64
@@ -60,11 +56,9 @@ class Tithekit < Formula
       #{pkgshare}/com.renacode.tithekit-runner.plist (replace __HOME__ with your home and __BIN__ with #{HOMEBREW_PREFIX}/bin;
       keep ProcessType Standard). Use the runner only for trusted, private repositories.
 
-      Menu bar app (optional): download TitheKit-#{version}.zip from
-        https://github.com/RenaCode/tithekit-releases/releases/tag/v#{version}
-      Unpack it to ~/Applications and add it to System Settings > General > Login Items. 0.1.0 is not notarized:
-      download it with `curl -L -O <url>`, or clear the quarantine flag after unzipping:
-        xattr -dr com.apple.quarantine ~/Applications/TitheKit.app
+      Menu bar app (optional):
+        brew install --cask tithekit-app
+      then add it to System Settings > General > Login Items.
 
       Uninstall: `brew uninstall` does not stop what you started yourself. Before it, stop the runner and the daemon
       (`launchctl bootout gui/$(id -u)/com.renacode.tithekit-runner`, `brew services stop tithekit`), delete the runner's
