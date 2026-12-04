@@ -3,8 +3,8 @@
 # Casks/cloudmachine.rb. Edit THIS file - the next release overwrites the copy
 # in the tap.
 cask "cloudmachine" do
-  version "1.3.60"
-  sha256 "75cce210b2b7fbb8fd9d1b9ec2eb2641df40523b8d739bdf1665361bbc6ebcf4"
+  version "1.3.61"
+  sha256 "79c3fd3751329ca0a3a7f29bb3933af5a94c5fcffba4d2a331d137ee4a7d8207"
 
   # The source repository is private; the signed and notarized .dmg is
   # published to the public RenaCode/cloudmachine-releases by release.yml.
@@ -65,9 +65,10 @@ cask "cloudmachine" do
 
     `brew upgrade --cask renacode/tap/cloudmachine` quits the app, which
     stops the machine cleanly (it asks first while a backup runs; with bands
-    waiting for upload the app goes to the background, the machine keeps
-    running), and starts the new version, which starts or adopts the machine;
-    the old copy in the background leaves without stopping it.
+    waiting for upload the app stays in the menu bar and closes by itself
+    when the queue is empty, the machine keeps running), and starts the
+    new version, which starts or adopts the machine; the old copy that is
+    waiting to close leaves without stopping it.
     `cloudmachine-agent vm-status` shows "Agents: OK" once they run the
     new version.
 
